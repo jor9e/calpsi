@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Calculadora de Pérdida de Presión</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <h1>Pérdida de Presión por friccion</h1>
+        <form id="pressureForm">
+            <label for="diameter">Diámetro de la manguera</label>
+            <select id="diameter" name="diameter" required>
+              <option value="" selected>Seleccionar diámetro</option>
+                <option value="150">1"</option>
+                <option value="24">1 ½"</option>
+                <option value="15.5">1 3/4"</option>
+                <option value="2">2 ½"</option>
+                <option value="0.8">3"</option>
+                <option value="0.2">4"</option>
+                <option value="0.05">6"</option>
+            </select>
+
+            <label for="flowRate">Caudal (GPM)</label>
+            <input type="number" id="flowRate" name="flowRate" step="0.1" required>
+
+            <label for="length">Longitud (metros)</label>
+            <input type="number" id="length" name="length" step="0.1" required>
+
+            <label for="angle">Ángulo de elevación °</label>
+            <input type="number" id="angle" name="angle" step="0.1" required>
+
+            <button type="button" onclick="calculatePressureLoss()">CALCULAR</button>
+        </form>
+        <div id="result"></div>
+        <button id="notesButton" onclick="showNotes()">APUNTES</button>
+        <div class="signature">powered by decibelius</div>
+    </div>
+    <div id="notesModal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeNotes()">&times;</span>
+            <ul>
+                <li>Válvulas, bifurcos y reducciones: pérdida de 5 psi</li>
+                <li>Pitón monitor: pérdida de 10 a 25 psi</li>
+                <li>Siamesas: pérdida aprox. 10 psi</li>
+                <li>Eductor de espuma: pérdida aprox. 40 psi</li>
+                <li>PERDIDA POR ALTURA</li>
+                <li>1 metro de altura: 1.5 psi</li>
+                <li>10 metros de altura: 15 psi</li>
+                <li>1 piso de altura: 5 psi</li>
+            </ul>
+            <div class="signature">powered by decibelius</div>
+        </div>
+    </div>
+    <script src="script.js"></script>
+</body>
+</html>
